@@ -1,0 +1,219 @@
+.App {
+  text-align: center;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.hereButton {
+  position: absolute;
+  bottom: env(safe-area-inset-bottom, 40px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 15px 30px;
+  font-size: 16px;
+  width: auto;
+  min-width: 160px;
+  height: 50px;
+  background: rgba(0, 8, 20, 0.8);
+  color: #00ffff;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 25px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2),
+              inset 0 0 15px rgba(0, 255, 255, 0.1);
+  z-index: 1000;
+  touch-action: manipulation;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hereButton:hover {
+  background: rgba(0, 12, 30, 0.8);
+  color: #00ffff;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.3),
+              inset 0 0 20px rgba(0, 255, 255, 0.2);
+  border-color: rgba(0, 255, 255, 0.5);
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.hereButton:active {
+  transform: translateX(-50%) translateY(1px);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2),
+              inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+/* Mobile-specific styles */
+@media (max-width: 768px) {
+  .hereButton {
+    bottom: env(safe-area-inset-bottom, 30px);
+    width: 80%;
+    max-width: 300px;
+    padding: 15px 20px;
+    font-size: 18px;
+  }
+
+  .container {
+    touch-action: none;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .hereButton {
+    background: rgba(255, 255, 255, 0.85);
+    color: #000000;
+  }
+}
+
+/* Handle different screen orientations */
+@media (orientation: landscape) and (max-width: 900px) {
+  .hereButton {
+    bottom: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+  }
+}
+
+.locationWindow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 8, 20, 0.9);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 15px;
+  padding: 20px;
+  z-index: 1000;
+  color: #00ffff;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.2),
+              inset 0 0 20px rgba(0, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  min-width: 300px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.locationContent {
+  position: relative;
+  padding: 10px;
+}
+
+.closeButton {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 255, 255, 0.2);
+  color: #00ffff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.closeButton:hover {
+  background: rgba(0, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.locationDetails {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .locationWindow {
+    width: 90%;
+    max-width: 350px;
+    font-size: 14px;
+  }
+}
+
+.cityCountry {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #00ffff;
+}
+
+.coordinates {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.additionalInfo {
+  border-top: 1px solid rgba(0, 255, 255, 0.2);
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.additionalInfo p {
+  margin: 5px 0;
+  font-size: 0.9em;
+  color: rgba(0, 255, 255, 0.9);
+}
+
+.streetAddress {
+  font-size: 1em;
+  color: #00ffff;
+  margin: 10px 0;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.viewProfileButton {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: rgba(0, 255, 255, 0.2);
+  color: #00ffff;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.viewProfileButton:hover {
+  background: rgba(0, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+}
+
+.viewProfileButton:active {
+  transform: translateY(1px);
+}
