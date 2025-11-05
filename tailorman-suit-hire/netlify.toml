@@ -1,0 +1,23 @@
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/api/places_serpapi"
+  to = "/.netlify/functions/places_serpapi"
+  status = 200
+  force = true
+  headers = { Cache-Control = "public, s-maxage=86400, max-age=300" }
+
+# SPA fallback LAST
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

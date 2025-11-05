@@ -1,0 +1,26 @@
+/* src/index.css */
+@import "tailwindcss";
+
+/* (optional) your custom helpers */
+.container {
+  max-width: 72rem; /* ~max-w-6xl */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.container-padded {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;  /* px-6 */
+  padding-right: 1.5rem; /* px-6 */
+}
+
+/* scrollbar cosmetics (optional) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d4af37 rgba(255, 255, 255, 0.08);
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 9999px; }
+*::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.08); }
